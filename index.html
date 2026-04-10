@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rodrigo Santana — Trader Profesional</title>
+<style>
+/*──── RESET & BASE ────*/
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0D0B1E;--bg2:#141028;--bg3:#1A1535;
+--fire:#FF6B35;--neon:#00E5CC;--gold:#FFD369;
+--txt:#E8E6F0;--txt2:#9B97B0;--white:#FFFFFF;
+--font:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/*──── NEON GLOW UTILITIES ────*/
+.glow-fire{text-shadow:0 0 10px rgba(255,107,53,.5),0 0 30px rgba(255,107,53,.3)}
+.glow-neon{text-shadow:0 0 10px rgba(0,229,204,.5),0 0 30px rgba(0,229,204,.3)}
+.glow-box-fire{box-shadow:0 0 20px rgba(255,107,53,.3),0 0 60px rgba(255,107,53,.1)}
+.glow-box-neon{box-shadow:0 0 20px rgba(0,229,204,.3),0 0 60px rgba(0,229,204,.1)}
+
+/*──── PARTICLE CANVAS ────*/
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/*──── STICKY TIMER BAR ────*/
+.timer-bar{
+position:fixed;top:0;left:0;right:0;z-index:9999;
+background:linear-gradient(135deg,var(--bg2) 0%,#1e1240 100%);
+border-bottom:2px solid var(--fire);
+padding:10px 20px;
+display:flex;align-items:center;justify-content:center;gap:14px;
+font-size:.85rem;color:var(--txt2);
+backdrop-filter:blur(10px);
+}
+.timer-bar .label{text-transform:uppercase;letter-spacing:2px;font-size:.7rem;color:var(--fire)}
+.timer-bar .digits{
+display:flex;gap:4px;align-items:center;
+font-family:'Courier New',monospace;font-size:1.1rem;font-weight:700;color:var(--neon);
+}
+.timer-bar .digits span.sep{color:var(--fire);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.timer-bar .urgency{
+font-size:.65rem;background:var(--fire);color:var(--white);
+padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;
+animation:pulse-badge 2s infinite;
+}
+@keyframes pulse-badge{0%,100%{opacity:1}50%{opacity:.7}}
+
+body{padding-top:52px}
+
+/*──── HERO ────*/
+.hero{
+position:relative;min-height:100vh;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;
+}
+.hero-bg{
+position:absolute;inset:0;
+background:url('rodrigo-hero.jpg') center/cover no-repeat;
+}
+.hero-bg::after{
+content:'';position:absolute;inset:0;
+background:linear-gradient(180deg,
+rgba(13,11,30,.65) 0%,
+rgba(13,11,30,.85) 50%,
+var(--bg) 100%
+);
+}
+.hero-content{
+position:relative;z-index:2;
+text-align:center;padding:60px 20px;
+max-width:800px;
+}
+.hero-tag{
+display:inline-block;
+font-size:.7rem;text-transform:uppercase;letter-spacing:4px;
+color:var(--neon);
+border:1px solid rgba(0,229,204,.3);
+padding:6px 20px;border-radius:30px;
+margin-bottom:24px;
+}
+.hero h1{
+font-size:clamp(2.2rem,6vw,4rem);
+font-weight:800;
+line-height:1.1;
+margin-bottom:16px;
+}
+.hero h1 .name{color:var(--fire)}
+.hero h1 .accent{color:var(--neon)}
+.hero-sub{
+font-size:1.1rem;color:var(--txt2);
+max-width:600px;margin:0 auto 36px;
+}
+.hero-stats{
+display:flex;justify-content:center;gap:32px;
+flex-wrap:wrap;margin-bottom:40px;
+}
+.hero-stat{text-align:center}
+.hero-stat .num{
+font-size:1.8rem;font-weight:800;color:var(--fire);
+display:block;
+}
+.hero-stat .lbl{
+font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--txt2);
+}
+.hero-cta{
+display:inline-flex;align-items:center;gap:10px;
+background:linear-gradient(135deg,var(--fire),#FF8F5E);
+color:var(--white);
+font-size:1rem;font-weight:700;
+padding:16px 44px;border-radius:50px;
+text-transform:uppercase;letter-spacing:2px;
+transition:all .3s;
+box-shadow:0 0 30px rgba(255,107,53,.4);
+}
+.hero-cta:hover{
+transform:translateY(-3px);
+box-shadow:0 0 50px rgba(255,107,53,.6);
+}
+
+/*──── SCROLLING MARQUEE ────*/
+.marquee-wrap{
+background:var(--bg2);border-top:1px solid rgba(0,229,204,.15);
+border-bottom:1px solid rgba(0,229,204,.15);
+overflow:hidden;padding:14px 0;
+}
+.marquee-track{
+display:flex;gap:60px;
+animation:marquee 25s linear infinite;
+white-space:nowrap;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-track span{
+font-size:.75rem;text-transform:uppercase;letter-spacing:3px;
+color:var(--txt2);
+}
+.marquee-track span b{color:var(--neon)}
+
+/*──── SECTION BASE ────*/
+section{position:relative;z-index:1;padding:80px 20px}
+.section-tag{
+display:inline-block;font-size:.65rem;text-transform:uppercase;
+letter-spacing:4px;color:var(--neon);margin-bottom:12px;
+}
+.section-title{
+font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;
+margin-bottom:16px;
+}
+.section-title .fire{color:var(--fire)}
+.section-sub{color:var(--txt2);max-width:600px;margin:0 auto 48px;text-align:center}
+
+/*──── JOURNEY — HORIZONTAL PROGRESS ────*/
+.journey{background:var(--bg2)}
+.journey-track{
+display:flex;gap:0;overflow-x:auto;
+scrollbar-width:none;-ms-overflow-style:none;
+padding-bottom:20px;
+position:relative;
+}
+.journey-track::-webkit-scrollbar{display:none}
+.journey-step{
+min-width:280px;
+padding:32px 24px;
+border-left:3px solid var(--fire);
+position:relative;
+flex-shrink:0;
+}
+.journey-step::before{
+content:'';position:absolute;left:-8px;top:32px;
+width:13px;height:13px;border-radius:50%;
+background:var(--fire);
+box-shadow:0 0 15px rgba(255,107,53,.5);
+}
+.journey-step .year{
+font-size:.7rem;color:var(--neon);
+text-transform:uppercase;letter-spacing:3px;
+margin-bottom:8px;
+}
+.journey-step h3{
+font-size:1.1rem;font-weight:700;margin-bottom:8px;
+}
+.journey-step p{
+font-size:.85rem;color:var(--txt2);line-height:1.5;
+}
+.drag-hint{
+text-align:center;margin-top:16px;
+font-size:.7rem;color:var(--txt2);
+letter-spacing:2px;text-transform:uppercase;
+}
+
+/*──── PHILOSOPHY — NEON CARDS ────*/
+.philosophy{text-align:center}
+.phil-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;max-width:1000px;margin:0 auto;
+}
+.phil-card{
+background:linear-gradient(145deg,var(--bg2),var(--bg3));
+border:1px solid rgba(0,229,204,.1);
+border-radius:16px;padding:36px 28px;
+transition:all .4s;
+position:relative;overflow:hidden;
+}
+.phil-card::before{
+content:'';position:absolute;top:-50%;left:-50%;
+width:200%;height:200%;
+background:radial-gradient(circle,rgba(255,107,53,.05) 0%,transparent 70%);
+transition:all .6s;opacity:0;
+}
+.phil-card:hover::before{opacity:1}
+.phil-card:hover{
+border-color:rgba(255,107,53,.3);
+transform:translateY(-4px);
+box-shadow:0 10px 40px rgba(255,107,53,.15);
+}
+.phil-icon{
+font-size:2rem;margin-bottom:16px;
+display:inline-block;
+}
+.phil-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.phil-card p{font-size:.85rem;color:var(--txt2);line-height:1.6}
+
+/*──── RESULTS — GLOWING NUMBERS ────*/
+.results{background:var(--bg2);text-align:center}
+.results-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:24px;max-width:900px;margin:0 auto;
+}
+.result-box{
+padding:36px 20px;border-radius:16px;
+background:linear-gradient(145deg,var(--bg),var(--bg3));
+border:1px solid rgba(255,107,53,.1);
+transition:all .3s;
+}
+.result-box:hover{border-color:rgba(255,107,53,.3)}
+.result-num{
+font-size:2.2rem;font-weight:800;color:var(--fire);
+display:block;margin-bottom:6px;
+}
+.result-lbl{
+font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--txt2);
+}
+
+/*──── YOUTUBE EMBED ────*/
+.yt-section{text-align:center}
+.yt-frame{
+max-width:800px;margin:0 auto;
+border-radius:16px;overflow:hidden;
+border:2px solid rgba(0,229,204,.15);
+box-shadow:0 0 40px rgba(0,229,204,.1);
+}
+.yt-frame iframe{
+width:100%;aspect-ratio:16/9;border:none;display:block;
+}
+
+/*──── METHODOLOGY — ACCORDION ────*/
+.method{background:var(--bg2)}
+.accordion{max-width:700px;margin:0 auto}
+.acc-item{
+border-bottom:1px solid rgba(0,229,204,.1);
+}
+.acc-header{
+display:flex;align-items:center;justify-content:space-between;
+padding:20px 0;cursor:pointer;
+font-size:1rem;font-weight:600;
+transition:color .3s;
+}
+.acc-header:hover{color:var(--fire)}
+.acc-header .num{
+font-family:'Courier New',monospace;
+color:var(--neon);margin-right:16px;
+font-size:.85rem;
+}
+.acc-arrow{
+font-size:1.2rem;color:var(--fire);
+transition:transform .3s;
+}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{
+max-height:0;overflow:hidden;
+transition:max-height .4s ease;
+}
+.acc-body-inner{
+padding:0 0 20px 36px;
+font-size:.88rem;color:var(--txt2);line-height:1.7;
+}
+
+/*──── RISK DISCLAIMER ────*/
+.risk{
+background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(0,229,204,.05));
+border:1px solid rgba(255,107,53,.15);
+border-radius:16px;max-width:700px;margin:0 auto;
+padding:28px;text-align:center;
+}
+.risk h3{font-size:.85rem;color:var(--fire);margin-bottom:10px;text-transform:uppercase;letter-spacing:2px}
+.risk p{font-size:.78rem;color:var(--txt2);line-height:1.7}
+
+/*──── FINAL CTA ────*/
+.final-cta{
+text-align:center;
+background:var(--bg2);
+padding:80px 20px;
+}
+.final-cta h2{
+font-size:clamp(1.8rem,5vw,2.8rem);
+font-weight:800;margin-bottom:16px;
+}
+.final-cta h2 .fire{color:var(--fire)}
+.final-cta p{color:var(--txt2);margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn{
+display:inline-flex;align-items:center;gap:10px;
+background:linear-gradient(135deg,var(--fire),#FF8F5E);
+color:var(--white);font-size:1rem;font-weight:700;
+padding:18px 52px;border-radius:50px;
+text-transform:uppercase;letter-spacing:2px;
+transition:all .3s;
+box-shadow:0 0 30px rgba(255,107,53,.4);
+animation:cta-glow 2s infinite;
+}
+@keyframes cta-glow{
+0%,100%{box-shadow:0 0 30px rgba(255,107,53,.4)}
+50%{box-shadow:0 0 50px rgba(255,107,53,.6)}
+}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(255,107,53,.7)}
+
+/*──── FOOTER ────*/
+footer{
+text-align:center;padding:40px 20px;
+font-size:.7rem;color:var(--txt2);
+border-top:1px solid rgba(0,229,204,.1);
+}
+footer a{color:var(--neon)}
+
+/*──── RESPONSIVE ────*/
+@media(max-width:600px){
+.hero-stats{gap:20px}
+.hero-stat .num{font-size:1.4rem}
+.phil-grid{grid-template-columns:1fr}
+.results-grid{grid-template-columns:1fr 1fr}
+.journey-step{min-width:250px}
+.timer-bar{font-size:.75rem;gap:8px;padding:8px 12px}
+.timer-bar .digits{font-size:.95rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══ PARTICLE BACKGROUND ═══ -->
+<canvas id="particles"></canvas>
+
+<!-- ═══ STICKY TIMER BAR ═══ -->
+<div class="timer-bar">
+  <span class="label">Oferta especial</span>
+  <div class="digits">
+    <span id="th">00</span><span class="sep">:</span>
+    <span id="tm">00</span><span class="sep">:</span>
+    <span id="ts">00</span>
+  </div>
+  <span class="urgency">🔥 Cupos limitados</span>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Trader Profesional · 9 Años de Experiencia</span>
+    <h1>
+      Soy <span class="name">Rodrigo Santana</span><br>
+      y el trading cambió <span class="accent">mi vida</span>
+    </h1>
+    <p class="hero-sub">
+      Desde Buenos Aires hasta Madrid — construí mi libertad financiera operación 
+      a operación. Hoy enseño a otros a hacer lo mismo.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">9+</span><span class="lbl">Años operando</span></div>
+      <div class="hero-stat"><span class="num">4,200+</span><span class="lbl">Alumnos</span></div>
+      <div class="hero-stat"><span class="num">83%</span><span class="lbl">Tasa de éxito</span></div>
+    </div>
+    <a href="https://tg.trading-top.com/5VXg0xIjEK?campaign_name={{campaign.name}}&utm_source={{utm_source}}&placement={{placement}}&site_source_name={{site_source_name}}&ad_campaign_id={{campaign.id}}&adset_name={{adset.name}}&adset_id={{adset.id}}&ad_id={{ad.id}}" class="hero-cta" target="_blank">
+      Únete a mi equipo 🔥
+    </a>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Forex · <b>Cripto</b> · Índices</span>
+    <span>Análisis técnico · <b>Price Action</b></span>
+    <span>Gestión de riesgo · <b>Psicología</b></span>
+    <span>Señales diarias · <b>Educación en vivo</b></span>
+    <span>Comunidad · <b>Mentoría VIP</b></span>
+    <span>Forex · <b>Cripto</b> · Índices</span>
+    <span>Análisis técnico · <b>Price Action</b></span>
+    <span>Gestión de riesgo · <b>Psicología</b></span>
+    <span>Señales diarias · <b>Educación en vivo</b></span>
+    <span>Comunidad · <b>Mentoría VIP</b></span>
+  </div>
+</div>
+
+<!-- ═══ JOURNEY — HORIZONTAL TIMELINE ═══ -->
+<section class="journey">
+  <div style="text-align:center">
+    <span class="section-tag">Mi camino</span>
+    <h2 class="section-title">De las <span class="fire">calles de Buenos Aires</span> a los mercados</h2>
+    <p class="section-sub">Cada paso me enseñó algo. No fue fácil, pero valió la pena.</p>
+  </div>
+  <div class="journey-track" id="journeyTrack">
+    <div class="journey-step">
+      <div class="year">2015 — El inicio</div>
+      <h3>Primer depósito: $200</h3>
+      <p>Sin conocimientos, sin mentor. Solo un laptop viejo y la determinación de cambiar mi situación. Los primeros meses fueron brutales.</p>
+    </div>
+    <div class="journey-step">
+      <div class="year">2016 — La lección</div>
+      <h3>Perdí todo. Dos veces.</h3>
+      <p>La codicia me destruyó la cuenta. Pero cada pérdida me enseñó más que cualquier curso. Empecé a estudiar gestión de riesgo como si mi vida dependiera de ello.</p>
+    </div>
+    <div class="journey-step">
+      <div class="year">2017 — El método</div>
+      <h3>Desarrollé mi sistema</h3>
+      <p>Price Action puro + disciplina. Sin indicadores mágicos. Sin atajos. Solo lectura del mercado y control emocional. Los resultados empezaron a llegar.</p>
+    </div>
+    <div class="journey-step">
+      <div class="year">2019 — La consistencia</div>
+      <h3>Primer año 100% rentable</h3>
+      <p>Doce meses seguidos en verde. No porque tuve suerte — porque finalmente entendí que el trading es un juego de probabilidades y paciencia.</p>
+    </div>
+    <div class="journey-step">
+      <div class="year">2021 — La comunidad</div>
+      <h3>Nació el grupo</h3>
+      <p>Empecé a compartir mi análisis. 50 personas se convirtieron en 500, después en miles. La comunidad se transformó en una familia.</p>
+    </div>
+    <div class="journey-step">
+      <div class="year">2024 — Hoy</div>
+      <h3>+4,200 alumnos formados</h3>
+      <p>Vivo entre Madrid y Buenos Aires. Opero desde mi laptop en cualquier café del mundo. La libertad que soñé ya es mi realidad diaria.</p>
+    </div>
+  </div>
+  <p class="drag-hint">← Desliza para ver más →</p>
+</section>
+
+<!-- ═══ PHILOSOPHY ═══ -->
+<section class="philosophy">
+  <span class="section-tag">Mi filosofía</span>
+  <h2 class="section-title">No vendo <span class="fire">humo</span>. Vendo <span class="fire">disciplina</span>.</h2>
+  <p class="section-sub">Estos son los principios que me guían cada día en los mercados.</p>
+  <div class="phil-grid">
+    <div class="phil-card">
+      <div class="phil-icon">🎯</div>
+      <h3>Precisión sobre volumen</h3>
+      <p>No busco 20 operaciones al día. Busco 2 o 3 con alta probabilidad. Calidad siempre supera cantidad.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🧠</div>
+      <h3>Mentalidad primero</h3>
+      <p>El 80% del trading es psicología. Si no controlas tus emociones, el mercado te controlará a ti.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">📊</div>
+      <h3>El gráfico no miente</h3>
+      <p>Price Action puro. Sin indicadores complicados. El precio te dice todo lo que necesitas saber si aprendes a leerlo.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🛡️</div>
+      <h3>Proteger el capital</h3>
+      <p>La primera regla: no perder. La segunda regla: no olvidar la primera. Stop loss siempre, sin excepciones.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🔄</div>
+      <h3>Consistencia > suerte</h3>
+      <p>Un 2% diario parece poco. Pero compuesto en un año, es un cambio de vida. La paciencia es tu mejor herramienta.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🤝</div>
+      <h3>Comunidad real</h3>
+      <p>No eres un número. En mi grupo, cada persona recibe atención. Crecemos juntos o no crecemos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="results">
+  <span class="section-tag">Resultados</span>
+  <h2 class="section-title">Los números <span class="fire">hablan solos</span></h2>
+  <p class="section-sub">No prometo millones de la noche a la mañana. Prometo un método que funciona si lo aplicas.</p>
+  <div class="results-grid">
+    <div class="result-box">
+      <span class="result-num">9+</span>
+      <span class="result-lbl">Años en mercados</span>
+    </div>
+    <div class="result-box">
+      <span class="result-num">4,200+</span>
+      <span class="result-lbl">Alumnos formados</span>
+    </div>
+    <div class="result-box">
+      <span class="result-num">83%</span>
+      <span class="result-lbl">Tasa de éxito</span>
+    </div>
+    <div class="result-box">
+      <span class="result-num">12K+</span>
+      <span class="result-lbl">Operaciones analizadas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ YOUTUBE ═══ -->
+<section class="yt-section">
+  <span class="section-tag">Mi canal</span>
+  <h2 class="section-title">Contenido <span class="fire">gratuito</span> cada semana</h2>
+  <p class="section-sub">Análisis de mercado, educación y mi proceso real de trading. Sin filtros.</p>
+  <div class="yt-frame">
+    <iframe src="https://www.youtube.com/embed/?listType=user_uploads&list=RodrigoTrader3246" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <a href="https://www.youtube.com/@RodrigoTrader3246" target="_blank" 
+     style="display:inline-block;margin-top:24px;color:var(--neon);font-size:.85rem;border-bottom:1px solid var(--neon)">
+    Ver todos los videos →
+  </a>
+</section>
+
+<!-- ═══ METHODOLOGY — ACCORDION ═══ -->
+<section class="method">
+  <div style="text-align:center">
+    <span class="section-tag">Cómo funciona</span>
+    <h2 class="section-title">Tu camino <span class="fire">empieza aquí</span></h2>
+    <p class="section-sub">4 pasos simples para unirte a la comunidad y empezar a operar con método.</p>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div><span class="num">01</span> Únete al canal de Telegram</div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Haz clic en el botón de abajo y accede a mi canal privado. Ahí comparto análisis diarios, señales y contenido educativo exclusivo. Es el primer paso para dejar de operar a ciegas.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div><span class="num">02</span> Abre tu cuenta con mi bróker</div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Usa mi enlace exclusivo para registrarte y obtener un bono especial. Trabajo solo con brókers regulados que he probado personalmente durante años. Tu dinero está seguro.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div><span class="num">03</span> Aprende el método</div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Sigue mis análisis en vivo, estudia los materiales y practica primero en demo. No hay prisa. El mercado estará ahí mañana. Lo importante es que cuando entres, entres preparado.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div><span class="num">04</span> Opera con confianza</div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Con el método aprendido y la comunidad respaldándote, empiezas a operar en real. Sin adivinar. Sin emociones. Con un plan claro y gestión de riesgo estricta.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RISK DISCLAIMER ═══ -->
+<section style="padding:40px 20px">
+  <div class="risk">
+    <h3>⚠️ Aviso de Riesgo</h3>
+    <p>El trading conlleva un riesgo significativo de pérdida. Los resultados pasados no garantizan resultados futuros. Solo opera con capital que puedas permitirte perder. Este contenido es educativo y no constituye asesoramiento financiero. Cada persona es responsable de sus decisiones de inversión.</p>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta">
+  <h2>¿Listo para <span class="fire">cambiar tu historia</span>?</h2>
+  <p>Miles ya empezaron. El único momento perfecto para empezar es ahora.</p>
+  <a href="https://tg.trading-top.com/5VXg0xIjEK?campaign_name={{campaign.name}}&utm_source={{utm_source}}&placement={{placement}}&site_source_name={{site_source_name}}&ad_campaign_id={{campaign.id}}&adset_name={{adset.name}}&adset_id={{adset.id}}&ad_id={{ad.id}}" class="cta-btn" target="_blank">
+    Unirme al equipo 🔥
+  </a>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2024 Rodrigo Santana. Contenido educativo sobre trading.</p>
+  <p style="margin-top:8px">
+    <a href="https://www.youtube.com/@RodrigoTrader3246" target="_blank">YouTube</a> · 
+    <a href="https://tg.trading-top.com/5VXg0xIjEK" target="_blank">Telegram</a>
+  </p>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* ── PARTICLES ── */
+(function(){
+const c=document.getElementById('particles'),x=c.getContext('2d');
+let w,h,dots=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
+window.addEventListener('resize',resize);resize();
+for(let i=0;i<60;i++){
+dots.push({
+x:Math.random()*w,y:Math.random()*h,
+r:Math.random()*2+.5,
+dx:(Math.random()-.5)*.4,
+dy:-(Math.random()*.6+.2),
+a:Math.random()*.5+.2,
+color:Math.random()>.5?'255,107,53':'0,229,204'
+})
+}
+function draw(){
+x.clearRect(0,0,w,h);
+dots.forEach(d=>{
+d.x+=d.dx;d.y+=d.dy;
+if(d.y<-10){d.y=h+10;d.x=Math.random()*w}
+if(d.x<0)d.x=w;if(d.x>w)d.x=0;
+x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);
+x.fillStyle='rgba('+d.color+','+d.a+')';
+x.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+})();
+
+/* ── TIMER (10h loop, localStorage) ── */
+(function(){
+const KEY='rodrigoTimerEnd',DUR=10*3600*1000;
+let end=parseInt(localStorage.getItem(KEY),10);
+if(!end||end<=Date.now()){end=Date.now()+DUR;localStorage.setItem(KEY,end)}
+function tick(){
+let diff=end-Date.now();
+if(diff<=0){end=Date.now()+DUR;localStorage.setItem(KEY,end);diff=DUR}
+let s=Math.floor(diff/1000),
+hh=String(Math.floor(s/3600)).padStart(2,'0'),
+mm=String(Math.floor(s%3600/60)).padStart(2,'0'),
+ss=String(s%60).padStart(2,'0');
+document.getElementById('th').textContent=hh;
+document.getElementById('tm').textContent=mm;
+document.getElementById('ts').textContent=ss;
+}
+tick();setInterval(tick,1000);
+})();
+
+/* ── ACCORDION ── */
+function toggleAcc(el){
+const item=el.parentElement;
+const body=item.querySelector('.acc-body');
+const inner=body.querySelector('.acc-body-inner');
+const open=item.classList.contains('open');
+document.querySelectorAll('.acc-item.open').forEach(i=>{
+i.classList.remove('open');
+i.querySelector('.acc-body').style.maxHeight='0';
+});
+if(!open){
+item.classList.add('open');
+body.style.maxHeight=inner.scrollHeight+'px';
+}
+}
+
+/* ── DRAG SCROLL (Journey) ── */
+(function(){
+const t=document.getElementById('journeyTrack');
+let down=false,startX,scrollL;
+t.addEventListener('mousedown',e=>{down=true;startX=e.pageX-t.offsetLeft;scrollL=t.scrollLeft;t.style.cursor='grabbing'});
+t.addEventListener('mouseleave',()=>{down=false;t.style.cursor='grab'});
+t.addEventListener('mouseup',()=>{down=false;t.style.cursor='grab'});
+t.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();t.scrollLeft=scrollL-(e.pageX-t.offsetLeft-startX)*1.5});
+t.style.cursor='grab';
+})();
+</script>
+
+</body>
+</html>
